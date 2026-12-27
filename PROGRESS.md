@@ -3,9 +3,9 @@
 **AI rules:** read this file at the start of every session. Tick a box only after I confirm the test passed. Update "Current status" after each step.
 
 ## Current status
-- Current phase: 3 complete -> ready to commit Phase 3 and start Phase 4 (Answers & Streamlit UI)
-- Last thing done: User built the embedding index (`449` chunks) and confirmed reworded search `"How many credits do I need to graduate?"` returned relevant credit pages (Pages 15, 18, 19; scores `0.6009`–`0.6291`). Ticked Phase 3.
-- Next step: Answer Phase 3 check question, commit Phase 3 to GitHub, then begin Phase 4 (grounded `qwen2.5:3b` answers + Streamlit UI).
+- Current phase: 4 (Answers & Streamlit UI)
+- Last thing done: Explained Phase 3 normalization + disk storage (`chunks.json`, `embeddings.npy`). Added grounded prompting + `qwen2.5:3b` answer generation to `rag.py` and built `app.py` (Streamlit UI).
+- Next step: Test `app.py` in Streamlit with an in-document question and an out-of-document question, verify page citations and proof passages.
 - Blockers: None.
 
 ## Phases
@@ -46,3 +46,4 @@
 - 2026-12-28: Phase 2 passed — user confirmed `rag.py` output. Ticked Phase 2.
 - 2026-12-28: Started Phase 3 — implemented Ollama `nomic-embed-text` batching (`embed_texts`), disk caching (`chunks.json` + `embeddings.npy`), and NumPy cosine similarity (`search_chunks`) in `rag.py`.
 - 2026-12-28: Phase 3 passed — fixed batch size (`32 -> 8`) and `127.0.0.1` timeout; user built index and confirmed reworded query returned top 4 passages (Pages 72, 15, 19, 18; scores `0.6291` down to `0.6009`). Ticked Phase 3.
+- 2026-12-28: Started Phase 4 — added `build_prompt`, `generate_answer`, and `answer_question` (`qwen2.5:3b`, `temperature=0.0`) to `rag.py`, and created Streamlit UI in `app.py`.

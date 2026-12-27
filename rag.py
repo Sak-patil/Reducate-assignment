@@ -1,9 +1,10 @@
-"""Phase 2 & 3: PDF extraction, overlapping chunking, Ollama embeddings, and cosine search."""
+"""Phase 2, 3 & 4: PDF extraction, chunking, embeddings, cosine search, and grounded answers."""
 
 import argparse
 import json
 from pathlib import Path
 import re
+import time
 
 import numpy as np
 import pdfplumber
@@ -16,6 +17,8 @@ EMBEDDINGS_PATH = Path("embeddings.npy")
 
 OLLAMA_URL = "http://127.0.0.1:11434"
 EMBED_MODEL = "nomic-embed-text"
+ANSWER_MODEL = "qwen2.5:3b"
+NOT_FOUND_TEXT = "Not found in the document."
 
 DEFAULT_CHUNK_SIZE = 800
 DEFAULT_OVERLAP = 150
@@ -187,16 +190,94 @@ def search_chunks(
     ]
 
 
+def build_prompt(question: str, passages: list[dict]) -> str:
+    """Build a strict grounded prompt forcing the model to cite pages or refuse."""
+    context_blocks = [
+        f"[Page {item['page']} | Score {item['score']:.4f}]\n{item['text']}"
+        for item in passages
+    ]
+    context_text = "\n\n---\n\n".join(context_blocks)
+    return (
+        "You are ProofLocal, an offline document assistant.\n"
+        "Answer the question using ONLY the document passages below.\n"
+        "Rules:\n"
+        "1. Do not use outside knowledge or guess anything not written in the passages.\n"
+        "2. Cite the page number for every fact, like (Page 15).\n"
+        f'3. If the passages do not contain enough information to answer, reply exactly: "{NOT_FOUND_TEXT}"\n\n'
+        f"Passages:\n{context_text}\n\n"
+        f"Question: {question}\n"
+        "Answer:"
+    )
+
+
+def generate_answer(
+    question: str,
+    passages: list[dict],
+    model: str = ANSWER_MODEL,
+) -> str:
+    """Send retrieved passages and question to local Ollama `qwen2.5:3b`."""
+    if not passages:
+        return NOT_FOUND_TEXT
+
+    prompt = build_prompt(question, passages)
+    response = requests.post(
+        f"{OLLAMA_URL}/api/generate",
+        json={
+            "model": model,
+            "prompt": prompt,
+            "stream": False,
+            # Temperature 0 keeps answers factual and repeatable across evaluation runs
+            "options": {"temperature": 0.0},
+        },
+        timeout=(10, 180),
+    )
+    response.raise_for_status()
+    return response.json()["response"].strip()
+
+
+def answer_question(
+    question: str,
+    chunks: list[dict],
+    embeddings: np.ndarray,
+    top_k: int = DEFAULT_TOP_K,
+) -> dict:
+    """Run retrieval + grounded generation and return answer, proof passages, and timing."""
+    start_time = time.perf_counter()
+    passages = search_chunks(question, chunks, embeddings, top_k=top_k)
+    best_score = passages[0]["score"] if passages else 0.0
+    answer = generate_answer(question, passages)
+    elapsed_sec = time.perf_counter() - start_time
+
+    return {
+        "question": question,
+        "answer": answer,
+        "passages": passages,
+        "best_score": best_score,
+        "elapsed_sec": elapsed_sec,
+    }
+
+
 def main() -> None:
-    """CLI entry point for inspecting PDF chunks and testing cosine similarity search."""
-    parser = argparse.ArgumentParser(description="ProofLocal PDF chunking and search CLI.")
-    parser.add_argument("--query", "-q", type=str, help="Question to search against the PDF.")
+    """CLI entry point for inspecting PDF chunks, search scores, and grounded answers."""
+    parser = argparse.ArgumentParser(description="ProofLocal PDF chunking, search, and Q&A CLI.")
+    parser.add_argument("--query", "-q", type=str, help="Question to search (top-k passages only).")
+    parser.add_argument("--ask", "-a", type=str, help="Question to answer with qwen2.5:3b + proof.")
     parser.add_argument("--rebuild", action="store_true", help="Rebuild chunks.json and embeddings.npy.")
     parser.add_argument("--top-k", type=int, default=DEFAULT_TOP_K, help="Number of chunks to return.")
     args = parser.parse_args()
 
     chunks, embeddings = build_or_load_index(force_rebuild=args.rebuild)
     print(f"Index ready: {len(chunks)} chunks, embedding shape {embeddings.shape}.")
+
+    if args.ask:
+        result = answer_question(args.ask, chunks, embeddings, top_k=args.top_k)
+        print(f"\nAnswer ({result['elapsed_sec']:.2f}s | best score {result['best_score']:.4f}):")
+        print(result["answer"])
+        print("\n--- Proof passages ---")
+        for rank, item in enumerate(result["passages"], start=1):
+            print(f"#{rank} | Score: {item['score']:.4f} | Page {item['page']}")
+            print(f"   {item['text']}\n")
+        return
 
     query = args.query
     if not query:

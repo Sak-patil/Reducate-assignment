@@ -3,14 +3,14 @@
 **AI rules:** read this file at the start of every session. Tick a box only after I confirm the test passed. Update "Current status" after each step.
 
 ## Current status
-- Current phase: 1 complete -> ready to commit Phase 1 and start Phase 2 (PDF and chunks)
-- Last thing done: Verified `.venv` packages (`pdfplumber`, `numpy`, `streamlit`, `requests`) import cleanly; user confirmed `ollama pull` for `qwen2.5:3b` and `nomic-embed-text` and got terminal response from `qwen2.5:3b`.
-- Next step: Answer Phase 1 check question, commit Phase 1 to GitHub, then begin Phase 2.
+- Current phase: 2 complete -> ready to commit Phase 2 and start Phase 3 (Search)
+- Last thing done: User ran `rag.py` and confirmed chunk + page number output (`157` pages, `0` empty pages, `449` chunks). Ticked Phase 2.
+- Next step: Answer Phase 2 check question, commit Phase 2 to GitHub, then begin Phase 3 (embeddings & cosine similarity).
 - Blockers: None.
 
 ## Phases
 - [x] 1. Setup (done when the model answers in the terminal)
-- [ ] 2. PDF and chunks (chunks show page numbers)
+- [x] 2. PDF and chunks (chunks show page numbers)
 - [ ] 3. Search (reworded question finds the right passage)
 - [ ] 4. Answers (answer, page and passage shown in Streamlit)
 - [ ] 5. Test set (I write 25 questions, plus practice questions)
@@ -41,3 +41,6 @@
 - 2026-12-28: Copied `PROGRESS.md` to project root. Verified Python 3.14.2, Git 2.50.1 (`origin` -> `Sak-patil/Reducate-assignment`), and GPUs (RTX 2050 4 GB VRAM + Intel UHD Graphics). Ollama not found yet.
 - 2026-12-28: Created `.gitignore`, `requirements.txt` (`pdfplumber`, `numpy`, `streamlit`, `requests`), and `.venv`.
 - 2026-12-28: Phase 1 passed — `.venv` imports verified (`pdfplumber`, `numpy`, `streamlit`, `requests`), Ollama models (`qwen2.5:3b`, `nomic-embed-text`) pulled, and `qwen2.5:3b` responded in terminal. Ticked Phase 1.
+- 2026-12-28: Started Phase 2 — created `data/` and wrote page-by-page extraction + overlapping chunking in `rag.py` (syntax and import verified; waiting for AICTE PDF to run).
+- 2026-12-28: Ran `rag.py` on `data\Reducate testing doc.pdf` — extracted 157/157 non-empty pages (0 empty pages) and created 449 overlapping chunks with page numbers. Waiting for user confirmation to tick Phase 2.
+- 2026-12-28: Phase 2 passed — user confirmed `rag.py` output. Ticked Phase 2.

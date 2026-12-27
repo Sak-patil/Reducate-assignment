@@ -1,0 +1,4 @@
+pdfplumber
+numpy
+streamlit
+requests

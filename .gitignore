@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.npy
+*.npz
+chunks.json
+embeddings.npy
+.DS_Store

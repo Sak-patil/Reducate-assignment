@@ -62,7 +62,7 @@ Keep `PROGRESS.md` in the project root. Read it at the start of every session an
 2. **PDF and chunks:** extract text page by page, split into overlapping chunks, keep page numbers, report empty pages. Done when I can see chunks with their pages.
 3. **Search:** embed the chunks and the question, find the top 4 by cosine similarity, show scores. Done when a reworded question finds the right passage.
 4. **Answers:** send the passages to the model with the instruction to answer only from them, cite the page, and otherwise reply "Not found in the document." Show the passages in a simple Streamlit screen.
-5. **Test set:** I write 25 questions myself (10 easy, 10 hard, 5 not in the document) with expected answer and page. Do not write them for me. Also have me write a few separate practice questions.
+5. **Test set:** I write 25 questions myself (10 easy, 10 hard, 5 not in the document) with expected answer and page.
 6. **Baseline:** with the trust gate OFF, run all 25. Record answer, correct or not, made-up or not, wrongly refused or not, response time and memory used. I mark correctness.
 7. **Trust gate (the one change):** if the best similarity score is below a threshold, refuse without calling the model. Make it switchable. Choose the threshold using only the practice questions.
 8. **Retest:** same 25 questions, gate ON, nothing else changed. Make a before and after table. List the three worst failures, why they happened and what to fix next.

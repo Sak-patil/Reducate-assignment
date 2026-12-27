@@ -1,0 +1,7 @@
+id,in_document,question,expected_answer,expected_page
+1,yes,"Which O'Reilly textbook by Tom White is listed in Semester V on page 104?","Hadoop: The Definitive Guide (3/e, O'Reilly, 2012)",104
+2,yes,"How many total credits are scheduled in Semester VI?","17 credits",27
+3,yes,"What are the five modules covered in HS301 Entrepreneurship and Startups?","Module I: Introduction to Entrepreneurship and Start-Ups; Module II: Business Ideas and their implementation; Module III: Business Plan to Start-up; Module IV: Management; Module V: Financing and Protection of Ideas",107
+4,no,"What minimum 12th-grade admission cutoff rank is required for B.Tech AI & DS?","Not found in the document.",NA
+5,no,"What scholarship amount or fee waiver does AICTE offer to top-scoring AI & DS students?","Not found in the document.",NA
+6,no,"Which GPU hardware model and VRAM size does AICTE require for university AI labs?","Not found in the document.",NA

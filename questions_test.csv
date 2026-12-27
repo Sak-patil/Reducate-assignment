@@ -1,0 +1,26 @@
+id,category,question,expected_answer,expected_page
+1,easy,"What is the total number of credits proposed for the four-year B.Tech/B.E. in CSE (AI & DS)?","163 credits",15
+2,easy,"In the definition of credit, how many credits does 1 hour of Practical (P) per week carry?","0.5 Credit (and 2 hours Practical per week = 1 Credit)",15
+3,easy,"In which AICTE council meeting and on what date were the curriculum revision, mandatory internship, and student induction program approved?","49th council meeting held on 14.03.2017",7
+4,easy,"How long is the mandatory Student Induction Program for first-year students?","Three weeks",20
+5,easy,"Which two IIT directors are listed as members on the Committee for Model Curriculum on page 9?","Prof. Rajat Moona (Director, IIT Bhilai) and Prof. Uday B. Desai (Director, IIT Hyderabad)",9
+6,easy,"What do the course category codes HS, PC, and EEC stand for?","HS: Humanities & Social Science Courses; PC: Program Core Courses; EEC: Employment Enhancement Courses (Project/Summer Internship/Seminar)",16
+7,easy,"How many credits are assigned to Basic Science Courses in the overall UG program breakup?","23 credits",15
+8,easy,"What is the overall pass percentage for the Universal Human Values-II course assessment?","40%",72
+9,easy,"Which three Audit Courses (AU) are listed in the curriculum and how many credits do they carry?","AU101 Sports and Yoga, AU202 Environmental Science, and AU301 Indian Constitution; 0 credits (mandatory non-credit courses)",20
+10,easy,"What is the course code and credit value of Data and Internet Security in Semester VI?","PC302, 3 credits",27
+11,hard,"If a course has 3 Lecture hours, 1 Tutorial hour, and 2 Practical hours per week, how many total credits is it worth?","5 credits (3*1 + 1*1 + 2*0.5)",15
+12,hard,"How does the three-digit number suffix in a course code like PC305 or HS202 indicate the year and semester?","Hundreds digit indicates the year (1xx=1st year, 2xx=2nd year, 3xx=3rd year); odd numbers are for odd semesters and even numbers are for even semesters",16
+13,hard,"How does the Internal Assessment versus End Semester Exam weightage differ between Theory courses and Practical courses?","Theory: 40% Internal / 60% End Semester Exam; Practical: 60% Internal / 40% End Semester Exam (at least 40% marks required individually in both)",21
+14,hard,"According to the marks-to-grade mapping table on page 21, what grade is assigned for 65 marks and what marks result in FF/F?","BC/B for 61-70 marks; less than 40 marks for FF/F",21
+15,hard,"Beyond regular coursework, what three recurring activities involving visits, workshops, and lectures are mandatory for every branch?","One industrial visit every semester, a one-week workshop during winter break after the fifth semester, and at least one expert lecture per semester by industry resource persons",20
+16,hard,"List all five Employment Enhancement Courses (EEC) with their individual credits and combined total credits.","EEC202 Independent Project (1.5), EEC301 Summer Internship-I (1.5), EEC401 Project-I (3), EEC403 Summer Internship-II (3), EEC402 Project-II (7); Total = 16 credits",19
+17,hard,"In Semester VII, what specific subject choices are required inside Professional Elective III and Professional Elective IV?","PE-III: at least one of Computer Vision and Image Processing / NLP / Speech Processing; PE-IV: at least one of GA / HMM / ANN / SVM",27
+18,hard,"In PC302 Data and Internet Security, which hashing algorithms and public-key ciphers are specified in the syllabus?","Hashing: MD5, SHA1, SHA2, SHA3; Public-key ciphers: RSA and ECC (symmetric: AES)",113
+19,hard,"In the Machine Learning syllabus on page 96, which textbooks and reference books are listed?","Textbooks: Kevin Murphy (Machine Learning: A Probabilistic Perspective) and Jeeva Jose (Introduction to Machine Learning); References: Hastie/Tibshirani/Friedman (The Elements of Statistical Learning) and Christopher Bishop (Pattern Recognition and Machine Learning)",96
+20,hard,"In PC303 Introduction to IoT and Embedded Computing, which two hardware kits and which five IoT protocols are covered?","Hardware: Raspberry Pi and Arduino; Protocols: HTTP, CoAP, MQTT, AMQP, 6LoWPAN",105
+21,not_in_doc,"What is the minimum attendance percentage required by AICTE to appear in the end semester exam?","Not found in the document.",NA
+22,not_in_doc,"What is the required faculty-to-student ratio for a B.Tech AI & DS department under AICTE rules?","Not found in the document.",NA
+23,not_in_doc,"How many grace marks or backlogs are allowed for promotion to the next academic year?","Not found in the document.",NA
+24,not_in_doc,"What monthly stipend does AICTE mandate for the summer internships in Semesters V and VII?","Not found in the document.",NA
+25,not_in_doc,"What formula does this curriculum specify for converting percentage marks into CGPA?","Not found in the document.",NA

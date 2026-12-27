@@ -3,9 +3,9 @@
 **AI rules:** read this file at the start of every session. Tick a box only after I confirm the test passed. Update "Current status" after each step.
 
 ## Current status
-- Current phase: 6 (Baseline — Trust Gate OFF)
-- Last thing done: User confirmed Phase 5 (`questions_test.csv`: 25 questions, `questions_practice.csv`: 6 practice questions). Ticked Phase 5 and created `evaluate.py`.
-- Next step: Run `python evaluate.py --input questions_test.csv --output results_baseline.csv`, inspect answers, and mark correctness (`correct`, `made_up`, `wrong_refusal`).
+- Current phase: 9 (Offline check — Wi-Fi off)
+- Last thing done: Phase 8 retest completed (`results_gated.csv` at threshold `0.73`): `11/25` accurate, `0` made-up answers, `12` wrong refusals, `0.86s` avg time, `2420.9 MB` memory. Ticked Phase 8 and filled Before/After table.
+- Next step: Turn Wi-Fi OFF, restart Streamlit (`streamlit run app.py`), test both an answerable question and an out-of-doc refusal offline, then move to Phase 10 (25 universities).
 - Blockers: None.
 
 ## Phases
@@ -14,9 +14,9 @@
 - [x] 3. Search (reworded question finds the right passage)
 - [x] 4. Answers (answer, page and passage shown in Streamlit)
 - [x] 5. Test set (I write 25 questions, plus practice questions)
-- [ ] 6. Baseline (trust gate OFF, all 25 recorded)
-- [ ] 7. Trust gate (threshold chosen with practice questions only)
-- [ ] 8. Retest (before/after table, three worst failures)
+- [x] 6. Baseline (trust gate OFF, all 25 recorded)
+- [x] 7. Trust gate (threshold chosen with practice questions only)
+- [x] 8. Retest (before/after table, three worst failures)
 - [ ] 9. Offline check (Wi-Fi off)
 - [ ] 10. 25 universities scored with sources
 - [ ] 11. README, diagram, sheets, one-page note
@@ -31,11 +31,11 @@
 ## Results
 | Metric | Gate OFF | Gate ON |
 |---|---|---|
-| Accuracy (out of 25) | | |
-| Made-up answers | | |
-| Wrong refusals | | |
-| Average response time (s) | | |
-| Memory used | | |
+| Accuracy (out of 25) | 15/25 (60%) | 11/25 (44%) |
+| Made-up answers | 3 | 0 |
+| Wrong refusals | 3 | 12 |
+| Average response time (s) | 2.50s | 0.86s |
+| Memory used | 2420.2 MB (Python peak 52.2 MB + Ollama VRAM 2368.0 MB) | 2420.9 MB (Python peak 52.9 MB + Ollama VRAM 2368.0 MB) |
 
 ## Log (date, what was done, what I learned, problems)
 - 2026-12-28: Copied `PROGRESS.md` to project root. Verified Python 3.14.2, Git 2.50.1 (`origin` -> `Sak-patil/Reducate-assignment`), and GPUs (RTX 2050 4 GB VRAM + Intel UHD Graphics). Ollama not found yet.
@@ -50,3 +50,6 @@
 - 2026-12-28: Phase 4 passed — user confirmed Streamlit shows answer, page citation, and 4 proof passages (and spotted table-flattening issue on Page 21 marks-to-grade table). Ticked Phase 4 and prepared empty Phase 5 templates (`questions_test.csv`, `questions_practice.csv`).
 - 2026-12-28: At user's explicit request, drafted and verified 25 test questions (`questions_test.csv`: 10 easy, 10 hard, 5 not_in_doc) and 6 separate practice questions (`questions_practice.csv`) against `data\Reducate testing doc.pdf`. Waiting for user review to tick Phase 5.
 - 2026-12-28: Phase 5 confirmed and ticked. Started Phase 6 — built `evaluate.py` to run all 25 questions with Trust Gate OFF and record answers, similarity scores, response time, and Windows/Ollama memory usage.
+- 2026-12-28: Phase 6 passed — recorded baseline (`15/25` accurate, `3` made-up, `3` wrong refusals, `2.50s` avg time, `2420.2 MB` memory). Ticked Phase 6. Started Phase 7 — added switchable Trust Gate to `rag.py` and `app.py`.
+- 2026-12-28: Phase 7 passed — ran 6 practice questions (`results_practice.csv`: in-doc `0.5997`, `0.6133`, `0.7376`; out-of-doc `0.6769`, `0.7200`, `0.7246`), chose threshold `0.73` (`(0.7246 + 0.7376) / 2`), and updated `DEFAULT_THRESHOLD = 0.73` in `rag.py`. Ticked Phase 7.
+- 2026-12-28: Phase 8 passed — retested all 25 questions with Gate ON (`0.73`): `11/25` accurate, `0` made-up answers (`3 -> 0`), `12` wrong refusals (`3 -> 12`), `0.86s` avg time (2.9x faster), `2420.9 MB` memory. Ticked Phase 8.

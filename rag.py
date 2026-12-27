@@ -23,6 +23,7 @@ NOT_FOUND_TEXT = "Not found in the document."
 DEFAULT_CHUNK_SIZE = 800
 DEFAULT_OVERLAP = 150
 DEFAULT_TOP_K = 4
+DEFAULT_THRESHOLD = 0.73
 EMBED_BATCH_SIZE = 8
 
 
@@ -240,11 +241,24 @@ def answer_question(
     chunks: list[dict],
     embeddings: np.ndarray,
     top_k: int = DEFAULT_TOP_K,
+    threshold: float | None = None,
 ) -> dict:
-    """Run retrieval + grounded generation and return answer, proof passages, and timing."""
+    """Run retrieval + optional Trust Gate + grounded generation."""
     start_time = time.perf_counter()
     passages = search_chunks(question, chunks, embeddings, top_k=top_k)
     best_score = passages[0]["score"] if passages else 0.0
+
+    # Trust Gate: refuse fast without calling the LLM when top similarity is below threshold
+    if threshold is not None and best_score < threshold:
+        return {
+            "question": question,
+            "answer": NOT_FOUND_TEXT,
+            "passages": passages,
+            "best_score": best_score,
+            "elapsed_sec": time.perf_counter() - start_time,
+            "refused_by_gate": True,
+        }
+
     answer = generate_answer(question, passages)
     elapsed_sec = time.perf_counter() - start_time
 
@@ -254,6 +268,7 @@ def answer_question(
         "passages": passages,
         "best_score": best_score,
         "elapsed_sec": elapsed_sec,
+        "refused_by_gate": False,
     }
 
 
@@ -262,6 +277,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="ProofLocal PDF chunking, search, and Q&A CLI.")
     parser.add_argument("--query", "-q", type=str, help="Question to search (top-k passages only).")
     parser.add_argument("--ask", "-a", type=str, help="Question to answer with qwen2.5:3b + proof.")
+    parser.add_argument("--threshold", "-t", type=float, default=None, help="Optional Trust Gate threshold.")
     parser.add_argument("--rebuild", action="store_true", help="Rebuild chunks.json and embeddings.npy.")
     parser.add_argument("--top-k", type=int, default=DEFAULT_TOP_K, help="Number of chunks to return.")
     args = parser.parse_args()
@@ -270,8 +286,9 @@ def main() -> None:
     print(f"Index ready: {len(chunks)} chunks, embedding shape {embeddings.shape}.")
 
     if args.ask:
-        result = answer_question(args.ask, chunks, embeddings, top_k=args.top_k)
-        print(f"\nAnswer ({result['elapsed_sec']:.2f}s | best score {result['best_score']:.4f}):")
+        result = answer_question(args.ask, chunks, embeddings, top_k=args.top_k, threshold=args.threshold)
+        gate_note = " | REFUSED BY TRUST GATE" if result["refused_by_gate"] else ""
+        print(f"\nAnswer ({result['elapsed_sec']:.2f}s | best score {result['best_score']:.4f}{gate_note}):")
         print(result["answer"])
         print("\n--- Proof passages ---")
         for rank, item in enumerate(result["passages"], start=1):

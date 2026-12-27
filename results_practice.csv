@@ -1,0 +1,15 @@
+id,in_document,question,expected_answer,expected_page,model_answer,best_score,top_pages,refused_by_gate,elapsed_sec,correct,made_up,wrong_refusal,notes
+1,yes,Which O'Reilly textbook by Tom White is listed in Semester V on page 104?,"Hadoop: The Definitive Guide (3/e, O'Reilly, 2012)",104,Not found in the document.,0.5997,108;85;36;104,no,12.19,,,,
+2,yes,How many total credits are scheduled in Semester VI?,17 credits,27,"According to the information provided in the passage on Page 19, the total credits scheduled in Semester VI are 7.",0.6133,19;72;16;21,no,4.45,,,,
+3,yes,What are the five modules covered in HS301 Entrepreneurship and Startups?,Module I: Introduction to Entrepreneurship and Start-Ups; Module II: Business Ideas and their implementation; Module III: Business Plan to Start-up; Module IV: Management; Module V: Financing and Protection of Ideas,107,"The five modules covered in HS301 Entrepreneurship and Startups are:
+
+1. Introduction to Entrepreneurship and Start-Ups
+2. Business Ideas and their implementation
+3. Market Analysis and Strategy Development
+4. Company’s Organization Structure and Recruitment
+5. Management of Entrepreneurial Venture
+
+These modules are derived directly from the passage provided, which states: ""Module I: Introduction to Entrepreneurship and Start-Ups, Module II: Business Ideas and their implementation, Module III: Market Analysis and Strategy Development, Module IV: Company’s Organization Structure and Recruitment, Module V: Management of Entrepreneurial Venture.""",0.7376,107;107;108;108,no,3.73,,,,
+4,no,What minimum 12th-grade admission cutoff rank is required for B.Tech AI & DS?,Not found in the document.,NA,Not found in the document,0.6769,13;124;126;128,no,0.43,,,,
+5,no,What scholarship amount or fee waiver does AICTE offer to top-scoring AI & DS students?,Not found in the document.,NA,Not found in the document,0.7200,5;3;145;2,no,0.48,,,,
+6,no,Which GPU hardware model and VRAM size does AICTE require for university AI labs?,Not found in the document.,NA,Not found in the document,0.7246,78;36;105;130,no,0.64,,,,

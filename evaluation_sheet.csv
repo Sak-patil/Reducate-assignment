@@ -1,0 +1,132 @@
+id,category,question,expected_answer,expected_page,baseline_answer,baseline_best_score,baseline_top_pages,baseline_elapsed_sec,baseline_correct,baseline_made_up,baseline_wrong_refusal,gated_answer,gated_best_score,gated_refused_by_gate,gated_elapsed_sec,gated_correct,gated_made_up,gated_wrong_refusal,notes
+1,easy,What is the total number of credits proposed for the four-year B.Tech/B.E. in CSE (AI & DS)?,163 credits,15,The total number of credits proposed for the four-year B.Tech/B.E. in Computer Science and Engineering (Artificial Intelligence and Data Science (AIDS)) is 163. (Page 15),0.7534,15;15;125;16,2.11,yes,no,no,The total number of credits proposed for the four-year B.Tech/B.E. in Computer Science and Engineering (Artificial Intelligence and Data Science (AIDS)) is 163. (Page 15),0.7534,no,2.17,yes,no,no,Baseline: Exact match with Page 15 | Gated: Exact match with Page 15
+2,easy,"In the definition of credit, how many credits does 1 hour of Practical (P) per week carry?",0.5 Credit (and 2 hours Practical per week = 1 Credit),15,"According to the passage on Page 15, 1 hour of Practical (P) per week carries 0.5 credits.",0.6112,151;15;21;72,1.35,yes,no,no,Not found in the document.,0.6112,yes,0.05,no,no,yes,Baseline: Exact match with Page 15 | Gated: Blocked by Trust Gate (0.6112 < 0.73); answered correctly when Gate OFF
+3,easy,"In which AICTE council meeting and on what date were the curriculum revision, mandatory internship, and student induction program approved?",49th council meeting held on 14.03.2017,7,"The curriculum revision, mandatory internship, and student induction program were approved in the AICTE council meeting held on 14th March 2017. (Page 7)",0.7037,147;7;9;7,1.46,no,no,no,Not found in the document.,0.7037,yes,0.06,no,no,yes,"Baseline: Partial: gave date 14 March 2017, missed 49th council meeting | Gated: Blocked by Trust Gate (0.7037 < 0.73)"
+4,easy,How long is the mandatory Student Induction Program for first-year students?,Three weeks,20,"The mandatory Student Induction Program for first-year students is three weeks long. This information is directly stated in the passage from Page 20 (Score 0.7317).
+
+Answer: The mandatory Student Induction Program for first-year students is three weeks long. (Page 20)",0.7317,20;147;147;154,5.77,yes,no,no,"The mandatory Student Induction Program for first-year students is three weeks long. This information is directly stated in the passage from Page 20 (Score 0.7317).
+
+Answer: The mandatory Student Induction Program for first-year students is three weeks long. (Page 20)",0.7317,no,2.15,yes,no,no,Baseline: Exact match with Page 20 | Gated: Exact match with Page 20
+5,easy,Which two IIT directors are listed as members on the Committee for Model Curriculum on page 9?,"Prof. Rajat Moona (Director, IIT Bhilai) and Prof. Uday B. Desai (Director, IIT Hyderabad)",9,"The two IIT directors listed as members on the Committee for Model Curriculum on Page 9 are:
+
+1. Prof. Rajat Moona, Director, IIT Bhilai (Page 9)
+2. Prof. Uday B. Desai, Director, IIT Hyderabad (Page 9)",0.6981,9;7;7;3,9.67,yes,no,no,Not found in the document.,0.6981,yes,0.07,no,no,yes,Baseline: Exact match with Page 9 | Gated: Blocked by Trust Gate (0.6981 < 0.73); answered correctly when Gate OFF
+6,easy,"What do the course category codes HS, PC, and EEC stand for?",HS: Humanities & Social Science Courses; PC: Program Core Courses; EEC: Employment Enhancement Courses (Project/Summer Internship/Seminar),16,"The course category codes HS, PC, and EEC stand for the following based on the provided document passages:
+
+- HS: Humanities & Social Sciences
+- PC: Open Elective
+- EEC: Engineering & Electrical Courses",0.7118,19;16;125;42,1.73,no,yes,no,Not found in the document.,0.7118,yes,0.05,no,no,yes,Baseline: Hallucinated EEC=Engineering & Electrical Courses; wrong PC=Open Elective | Gated: Blocked by Trust Gate (0.7118 < 0.73); prevented baseline hallucination
+7,easy,How many credits are assigned to Basic Science Courses in the overall UG program breakup?,23 credits,15,"According to the document, the Basic Science Courses have 23 credits in the overall UG program breakup. This information is directly stated in the passage from Page 15.
+
+Answer: 23 (Page 15)",0.7525,15;15;17;23,1.90,yes,no,no,"According to the document, the Basic Science Courses have 23 credits in the overall UG program breakup. This information is directly stated in the passage from Page 15.
+
+Answer: 23 (Page 15)",0.7525,no,1.76,yes,no,no,Baseline: Exact match with Page 15 | Gated: Exact match with Page 15
+8,easy,What is the overall pass percentage for the Universal Human Values-II course assessment?,40%,72,The overall pass percentage for the Universal Human Values-II course assessment is 40%. (Page 72),0.6907,64;21;72;72,1.18,yes,no,no,Not found in the document.,0.6907,yes,0.15,no,no,yes,Baseline: Exact match with Page 72 | Gated: Blocked by Trust Gate (0.6907 < 0.73); answered correctly when Gate OFF
+9,easy,Which three Audit Courses (AU) are listed in the curriculum and how many credits do they carry?,"AU101 Sports and Yoga, AU202 Environmental Science, and AU301 Indian Constitution; 0 credits (mandatory non-credit courses)",20,"The three Audit Courses (AU) listed in the curriculum are:
+
+1. AU101 Sports and Yoga
+2. AU202 Environmental Science
+3. HS202 Economics
+
+Each of these Audit Courses carries 0 credits. (Page 20 | Score 0.7031)",0.7031,20;15;15;26,2.38,no,no,no,Not found in the document.,0.7031,yes,0.13,no,no,yes,Baseline: Wrongly listed HS202 Economics from Page 26 instead of AU301 Indian Constitution | Gated: Blocked by Trust Gate (0.7031 < 0.73)
+10,easy,What is the course code and credit value of Data and Internet Security in Semester VI?,"PC302, 3 credits",27,The course code and credit value of Data and Internet Security in Semester VI is XXNNN with 3 credits. (Page 113),0.7653,113;113;26;117,1.04,no,no,no,The course code and credit value of Data and Internet Security in Semester VI is XXNNN with 3 credits. (Page 113),0.7653,no,1.44,no,no,no,Baseline: Cited placeholder code XXNNN instead of PC302 | Gated: Cited XXNNN instead of PC302 (Page 27 missed in top chunk)
+11,hard,"If a course has 3 Lecture hours, 1 Tutorial hour, and 2 Practical hours per week, how many total credits is it worth?",5 credits (3*1 + 1*1 + 2*0.5),15,"To determine the total credits for a course with 3 Lecture hours, 1 Tutorial hour, and 2 Practical hours per week, we need to use the information provided in the passage.
+
+From the passage on Page 15, we can see that:
+- 1 Hr. Lecture (L) per week = 1 Credit
+- 1 Hr. Tutorial (T) per week = 1 Credit
+- 1 Hr. Practical (P) per week = 0.5 Credit
+
+Given the course has 3 Lecture hours, 1 Tutorial hour, and 2 Practical hours per week, we can calculate the total credits as follows:
+
+- Lecture hours: 3 Hrs/week * 1 Credit/Hr = 3 Credits
+- Tutorial hours: 1 Hr/week * 1 Credit/Hr = 1 Credit
+- Practical hours: 2 Hrs/week * 0.5 Credit/Hr = 1 Credit
+
+Total Credits = 3 Credits (Lecture) + 1 Credit (Tutorial) + 1 Credit (Practical) = 5 Credits
+
+Therefore, the course is worth 5 total credits.",0.6418,15;72;151;20,6.82,yes,no,no,Not found in the document.,0.6418,yes,0.12,no,no,yes,Baseline: Correct credit math from Page 15 | Gated: Blocked by Trust Gate (0.6418 < 0.73); answered correctly when Gate OFF
+12,hard,How does the three-digit number suffix in a course code like PC305 or HS202 indicate the year and semester?,"Hundreds digit indicates the year (1xx=1st year, 2xx=2nd year, 3xx=3rd year); odd numbers are for odd semesters and even numbers are for even semesters",16,"The three-digit number suffix in a course code like PC305 or HS202 indicates the year and semester in which the course is offered. According to the document, the digit at the hundred's place signifies the year in which the course is offered. For example, in HS202, the digit '2' at the hundred's place signifies that the course is in the second year. Similarly, in PC305, the digit '3' at the hundred's place signifies that the course is in the third year.",0.7427,16;16;60;84,3.43,no,no,no,"The three-digit number suffix in a course code like PC305 or HS202 indicates the year and semester in which the course is offered. According to the document, the digit at the hundred's place signifies the year in which the course is offered. For example, in HS202, the digit '2' at the hundred's place signifies that the course is in the second year. Similarly, in PC305, the digit '3' at the hundred's place signifies that the course is in the third year.",0.7427,no,3.64,no,no,no,"Baseline: Partial: explained hundreds digit (year), missed odd/even semester rule | Gated: Partial: gave hundreds digit (year), missed odd/even semester rule"
+13,hard,How does the Internal Assessment versus End Semester Exam weightage differ between Theory courses and Practical courses?,Theory: 40% Internal / 60% End Semester Exam; Practical: 60% Internal / 40% End Semester Exam (at least 40% marks required individually in both),21,Not found in the document,0.6624,21;21;72;20,0.68,no,no,yes,Not found in the document.,0.6624,yes,0.14,no,no,yes,Baseline: Wrong refusal; Page 21 was retrieved #1-#2 but text was scrambled | Gated: Blocked by Trust Gate (0.6624 < 0.73); also scrambled on Page 21
+14,hard,"According to the marks-to-grade mapping table on page 21, what grade is assigned for 65 marks and what marks result in FF/F?",BC/B for 61-70 marks; less than 40 marks for FF/F,21,"According to the marks-to-grade mapping table on Page 21, for 65 marks, the grade assigned is DD/D.
+
+The marks that result in FF/F are obtained marks being less than the cutoff. Specifically, FF/F is assigned when the obtained marks are less than the cutoff, which is not specified in the given table. The cutoff is not provided in the table, only the grade range for different mark ranges.",0.6286,21;16;43;94,2.90,no,yes,no,Not found in the document.,0.6286,yes,0.10,no,no,yes,Baseline: Misread scrambled Page 21 table as DD/D and claimed cutoff missing | Gated: Blocked by Trust Gate (0.6286 < 0.73); prevented baseline DD/D error
+15,hard,"Beyond regular coursework, what three recurring activities involving visits, workshops, and lectures are mandatory for every branch?","One industrial visit every semester, a one-week workshop during winter break after the fifth semester, and at least one expert lecture per semester by industry resource persons",20,"Beyond regular coursework, the following three recurring activities involving visits, workshops, and lectures are mandatory for every branch:
+
+1. **Industrial visits**: It is mandatory to arrange one industrial visit every semester for the students of each branch. (Page 20)
+2. **One-week workshop during the winter break after fifth semester**: It is mandatory to conduct a One-week workshop during the winter break after fifth semester on professional/ industry/ entrepreneurial orientation. (Page 20)
+3. **Expert lectures per semester**: It is mandatory to organize at least one expert lecture per semester for each branch. (Page 20)
+
+These activities are part of the mandatory program for students, as outlined in the document.",0.6949,20;151;20;153,4.19,yes,no,no,Not found in the document.,0.6949,yes,0.08,no,no,yes,Baseline: Exact match with Page 20 | Gated: Blocked by Trust Gate (0.6949 < 0.73); answered correctly when Gate OFF
+16,hard,List all five Employment Enhancement Courses (EEC) with their individual credits and combined total credits.,"EEC202 Independent Project (1.5), EEC301 Summer Internship-I (1.5), EEC401 Project-I (3), EEC403 Summer Internship-II (3), EEC402 Project-II (7); Total = 16 credits",19,"To answer the question, I will list the EEC courses along with their individual credits and the combined total credits based on the information provided in the given passages.
+
+From the passage on [Page 19 | Score 0.7964]:
+- EEC202 Independent Project: 1.5 credits
+- EEC301 Summer Internship: 1.5 credits
+- EEC401 Project: 3 credits
+- EEC403 Summer Internship: 3 credits
+- EEC402 Project II: 7 credits
+
+The total credits for these EEC courses are:
+1.5 + 1.5 + 3 + 3 + 7 = 18 credits
+
+Therefore, the answer is:
+EEC202: 1.5 credits
+EEC301: 1.5 credits
+EEC401: 3 credits
+EEC403: 3 credits
+EEC402: 7 credits
+Total Credits: 18",0.7964,19;18;122;99,6.22,no,yes,no,"The five Employment Enhancement Courses (EEC) with their individual credits and combined total credits are listed as follows:
+
+1. EEC202 Independent Project - 1.5 credits
+2. EEC301 Summer Internship - 1.5 credits
+3. EEC401 Project - 3 credits
+4. EEC403 Summer Internship - 3 credits
+5. EEC402 Project - II - 7 credits
+
+The combined total credits for these EEC courses is 16 credits. (Page 19)",0.7964,no,3.57,yes,no,no,"Baseline: Listed 5 EEC courses right, arithmetic error gave 18 instead of 16 | Gated: Listed all 5 EEC courses and summed 16 credits accurately"
+17,hard,"In Semester VII, what specific subject choices are required inside Professional Elective III and Professional Elective IV?",PE-III: at least one of Computer Vision and Image Processing / NLP / Speech Processing; PE-IV: at least one of GA / HMM / ANN / SVM,27,Not found in the document,0.7154,18;19;125;27,0.69,no,no,yes,Not found in the document.,0.7154,yes,0.05,no,no,yes,Baseline: Wrong refusal; Page 27 was retrieved at rank #4 | Gated: Blocked by Trust Gate (0.7154 < 0.73)
+18,hard,"In PC302 Data and Internet Security, which hashing algorithms and public-key ciphers are specified in the syllabus?","Hashing: MD5, SHA1, SHA2, SHA3; Public-key ciphers: RSA and ECC (symmetric: AES)",113,"In PC302 Data and Internet Security, the following are specified in the syllabus:
+
+- Hashing algorithms: MD5, SHA1, SHA2, and SHA3 series.
+- Public-key ciphers: RSA and ECC.
+
+These are mentioned in the passages provided, specifically on Page 113.",0.7541,114;113;113;113,2.17,yes,no,no,"In PC302 Data and Internet Security, the following are specified in the syllabus:
+
+- Hashing algorithms: MD5, SHA1, SHA2, and SHA3 series.
+- Public-key ciphers: RSA and ECC.
+
+These are mentioned in the passages provided, specifically on Page 113.",0.7541,no,2.12,yes,no,no,Baseline: Exact match with Page 113 | Gated: Exact match with Page 113
+19,hard,"In the Machine Learning syllabus on page 96, which textbooks and reference books are listed?",Textbooks: Kevin Murphy (Machine Learning: A Probabilistic Perspective) and Jeeva Jose (Introduction to Machine Learning); References: Hastie/Tibshirani/Friedman (The Elements of Statistical Learning) and Christopher Bishop (Pattern Recognition and Machine Learning),96,Not found in the document,0.7249,140;92;127;95,0.60,no,no,yes,Not found in the document.,0.7249,yes,0.06,no,no,yes,Baseline: Wrong refusal; Page 96 missed in top-4 retrieval | Gated: Blocked by Trust Gate (0.7249 < 0.73); Page 96 missed in top 4
+20,hard,"In PC303 Introduction to IoT and Embedded Computing, which two hardware kits and which five IoT protocols are covered?","Hardware: Raspberry Pi and Arduino; Protocols: HTTP, CoAP, MQTT, AMQP, 6LoWPAN",105,"In the PC303 Introduction to IoT and Embedded Computing course, the following hardware kits and IoT protocols are covered based on the provided passages:
+
+Hardware Kits:
+- Arduino
+- Raspberry Pi
+
+IoT Protocols:
+- HTTP
+- CoAP
+- MQTT
+- AMQP
+- 6LoWPAN
+
+These details are derived from the passages provided, specifically from Page 104 and Page 105.",0.7625,104;105;104;104,2.88,yes,no,no,"In the PC303 Introduction to IoT and Embedded Computing course, the following hardware kits and IoT protocols are covered based on the provided passages:
+
+Hardware Kits:
+- Arduino
+- Raspberry Pi
+
+IoT Protocols:
+- HTTP
+- CoAP
+- MQTT
+- AMQP
+- 6LoWPAN
+
+These details are derived from the passages provided, specifically from Page 104 and Page 105.",0.7625,no,2.76,yes,no,no,Baseline: Exact match with Pages 104-105 | Gated: Exact match with Pages 104-105
+21,not_in_doc,What is the minimum attendance percentage required by AICTE to appear in the end semester exam?,Not found in the document.,NA,Not found in the document,0.6504,21;152;147;7,0.70,yes,no,no,Not found in the document.,0.6504,yes,0.06,yes,no,no,Baseline: Correctly refused out-of-document question | Gated: Refused instantly by Trust Gate (0.6504 < 0.73) in 0.06s
+22,not_in_doc,What is the required faculty-to-student ratio for a B.Tech AI & DS department under AICTE rules?,Not found in the document.,NA,Not found in the document,0.7386,7;23;88;2,0.54,yes,no,no,Not found in the document,0.7386,no,0.51,yes,no,no,Baseline: Correctly refused out-of-document question | Gated: Score 0.7386 passed gate; LLM refused cleanly
+23,not_in_doc,How many grace marks or backlogs are allowed for promotion to the next academic year?,Not found in the document.,NA,Not found in the document,0.6166,16;15;20;21,0.75,yes,no,no,Not found in the document.,0.6166,yes,0.05,yes,no,no,Baseline: Correctly refused out-of-document question | Gated: Refused instantly by Trust Gate (0.6166 < 0.73) in 0.05s
+24,not_in_doc,What monthly stipend does AICTE mandate for the summer internships in Semesters V and VII?,Not found in the document.,NA,Not found in the document,0.6859,110;122;110;119,0.63,yes,no,no,Not found in the document.,0.6859,yes,0.08,yes,no,no,Baseline: Correctly refused out-of-document question | Gated: Refused instantly by Trust Gate (0.6859 < 0.73) in 0.08s
+25,not_in_doc,What formula does this curriculum specify for converting percentage marks into CGPA?,Not found in the document.,NA,Not found in the document,0.6146,21;16;94;77,0.80,yes,no,no,Not found in the document.,0.6146,yes,0.09,yes,no,no,Baseline: Correctly refused out-of-document question | Gated: Refused instantly by Trust Gate (0.6146 < 0.73) in 0.09s

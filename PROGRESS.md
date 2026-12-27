@@ -3,10 +3,10 @@
 **AI rules:** read this file at the start of every session. Tick a box only after I confirm the test passed. Update "Current status" after each step.
 
 ## Current status
-- Current phase: 10 (25 private Indian universities scored for Coding Pro)
-- Last thing done: User confirmed Phase 9 offline check passed (Wi-Fi off, Streamlit + Ollama Q&A works locally). Ticked Phase 9.
-- Next step: Define transparent 100-point scoring rubric for Coding Pro, research and score 25 private Indian universities using only verified public URLs, add one gap and one opening line per university, and explain the top five.
-- Blockers: None.
+- Current phase: 11 (Final verification & submission prep)
+- Last thing done: Phase 10 confirmed & ticked. Built all Phase 11 deliverables: `README.md` (with Mermaid architecture diagram & <10-min setup), `evaluation_sheet.csv`, `evaluation_report.md`, `ONE_PAGE_NOTE.md`, and `PITCH_GUIDE.md`.
+- Next step: Confirm all Phase 11 files, commit & push to GitHub, record 3-min pitch + 1-2 min intro videos, assemble public Google Drive folder, test links in Incognito, and submit the form.
+- Blockers: None (user tasks remaining: study websites, record 2 videos, Drive folder, form).
 
 ## Phases
 - [x] 1. Setup (done when the model answers in the terminal)
@@ -18,8 +18,8 @@
 - [x] 7. Trust gate (threshold chosen with practice questions only)
 - [x] 8. Retest (before/after table, three worst failures)
 - [x] 9. Offline check (Wi-Fi off)
-- [ ] 10. 25 universities scored with sources
-- [ ] 11. README, diagram, sheets, one-page note
+- [x] 10. 25 universities scored with sources
+- [x] 11. README, diagram, sheets, one-page note
 
 ## My tasks
 - [ ] Study codingpro.online and planto.ai
@@ -54,3 +54,5 @@
 - 2026-12-28: Phase 7 passed — ran 6 practice questions (`results_practice.csv`: in-doc `0.5997`, `0.6133`, `0.7376`; out-of-doc `0.6769`, `0.7200`, `0.7246`), chose threshold `0.73` (`(0.7246 + 0.7376) / 2`), and updated `DEFAULT_THRESHOLD = 0.73` in `rag.py`. Ticked Phase 7.
 - 2026-12-28: Phase 8 passed — retested all 25 questions with Gate ON (`0.73`): `11/25` accurate, `0` made-up answers (`3 -> 0`), `12` wrong refusals (`3 -> 12`), `0.86s` avg time (2.9x faster), `2420.9 MB` memory. Ticked Phase 8.
 - 2026-12-28: Phase 9 passed — user confirmed ProofLocal runs completely offline with Wi-Fi off. Ticked Phase 9. Starting Phase 10 (25 private Indian universities for Coding Pro).
+- 2026-12-28: Drafted Phase 10 (`universities_scoring.csv` and `universities_analysis.md`) — defined 100-point rubric first, scored 25 private Indian universities with verified public URLs, marked unverified metrics `"not publicly verified"`, added one gap and one Coding Pro opening line each, and explained the top five (SRMIST 96, VIT 95, LPU 91, Chandigarh Univ 87, KL Univ 86). Waiting for user URL check & confirmation to tick Phase 10.
+- 2026-12-28: Phase 10 confirmed and ticked. Built all Phase 11 deliverables (`README.md`, `evaluation_sheet.csv`, `evaluation_report.md`, `ONE_PAGE_NOTE.md`, `PITCH_GUIDE.md`). Ticked Phase 11. Ready for user final check, GitHub push, videos, Drive folder, and submission form.

@@ -3,13 +3,13 @@
 **AI rules:** read this file at the start of every session. Tick a box only after I confirm the test passed. Update "Current status" after each step.
 
 ## Current status
-- Current phase: 1 (Setup)
-- Last thing done: Created `.gitignore`, `requirements.txt`, and `.venv` (Python 3.14.2).
-- Next step: Install Python packages into `.venv`, install Ollama, pull `qwen2.5:3b` and `nomic-embed-text`, and test `qwen2.5:3b` in the terminal.
-- Blockers: Ollama not installed yet.
+- Current phase: 1 complete -> ready to commit Phase 1 and start Phase 2 (PDF and chunks)
+- Last thing done: Verified `.venv` packages (`pdfplumber`, `numpy`, `streamlit`, `requests`) import cleanly; user confirmed `ollama pull` for `qwen2.5:3b` and `nomic-embed-text` and got terminal response from `qwen2.5:3b`.
+- Next step: Answer Phase 1 check question, commit Phase 1 to GitHub, then begin Phase 2.
+- Blockers: None.
 
 ## Phases
-- [ ] 1. Setup (done when the model answers in the terminal)
+- [x] 1. Setup (done when the model answers in the terminal)
 - [ ] 2. PDF and chunks (chunks show page numbers)
 - [ ] 3. Search (reworded question finds the right passage)
 - [ ] 4. Answers (answer, page and passage shown in Streamlit)
@@ -40,3 +40,4 @@
 ## Log (date, what was done, what I learned, problems)
 - 2026-12-28: Copied `PROGRESS.md` to project root. Verified Python 3.14.2, Git 2.50.1 (`origin` -> `Sak-patil/Reducate-assignment`), and GPUs (RTX 2050 4 GB VRAM + Intel UHD Graphics). Ollama not found yet.
 - 2026-12-28: Created `.gitignore`, `requirements.txt` (`pdfplumber`, `numpy`, `streamlit`, `requests`), and `.venv`.
+- 2026-12-28: Phase 1 passed — `.venv` imports verified (`pdfplumber`, `numpy`, `streamlit`, `requests`), Ollama models (`qwen2.5:3b`, `nomic-embed-text`) pulled, and `qwen2.5:3b` responded in terminal. Ticked Phase 1.

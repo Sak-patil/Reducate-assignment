@@ -3,9 +3,9 @@
 **AI rules:** read this file at the start of every session. Tick a box only after I confirm the test passed. Update "Current status" after each step.
 
 ## Current status
-- Current phase: 9 (Offline check — Wi-Fi off)
-- Last thing done: Phase 8 retest completed (`results_gated.csv` at threshold `0.73`): `11/25` accurate, `0` made-up answers, `12` wrong refusals, `0.86s` avg time, `2420.9 MB` memory. Ticked Phase 8 and filled Before/After table.
-- Next step: Turn Wi-Fi OFF, restart Streamlit (`streamlit run app.py`), test both an answerable question and an out-of-doc refusal offline, then move to Phase 10 (25 universities).
+- Current phase: 10 (25 private Indian universities scored for Coding Pro)
+- Last thing done: User confirmed Phase 9 offline check passed (Wi-Fi off, Streamlit + Ollama Q&A works locally). Ticked Phase 9.
+- Next step: Define transparent 100-point scoring rubric for Coding Pro, research and score 25 private Indian universities using only verified public URLs, add one gap and one opening line per university, and explain the top five.
 - Blockers: None.
 
 ## Phases
@@ -17,7 +17,7 @@
 - [x] 6. Baseline (trust gate OFF, all 25 recorded)
 - [x] 7. Trust gate (threshold chosen with practice questions only)
 - [x] 8. Retest (before/after table, three worst failures)
-- [ ] 9. Offline check (Wi-Fi off)
+- [x] 9. Offline check (Wi-Fi off)
 - [ ] 10. 25 universities scored with sources
 - [ ] 11. README, diagram, sheets, one-page note
 
@@ -53,3 +53,4 @@
 - 2026-12-28: Phase 6 passed — recorded baseline (`15/25` accurate, `3` made-up, `3` wrong refusals, `2.50s` avg time, `2420.2 MB` memory). Ticked Phase 6. Started Phase 7 — added switchable Trust Gate to `rag.py` and `app.py`.
 - 2026-12-28: Phase 7 passed — ran 6 practice questions (`results_practice.csv`: in-doc `0.5997`, `0.6133`, `0.7376`; out-of-doc `0.6769`, `0.7200`, `0.7246`), chose threshold `0.73` (`(0.7246 + 0.7376) / 2`), and updated `DEFAULT_THRESHOLD = 0.73` in `rag.py`. Ticked Phase 7.
 - 2026-12-28: Phase 8 passed — retested all 25 questions with Gate ON (`0.73`): `11/25` accurate, `0` made-up answers (`3 -> 0`), `12` wrong refusals (`3 -> 12`), `0.86s` avg time (2.9x faster), `2420.9 MB` memory. Ticked Phase 8.
+- 2026-12-28: Phase 9 passed — user confirmed ProofLocal runs completely offline with Wi-Fi off. Ticked Phase 9. Starting Phase 10 (25 private Indian universities for Coding Pro).
